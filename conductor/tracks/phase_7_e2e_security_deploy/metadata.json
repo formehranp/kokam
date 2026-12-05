@@ -1,0 +1,8 @@
+{
+  "id": "phase_7_e2e_security_deploy",
+  "type": "chore",
+  "status": "new",
+  "title": "فاز ۷ — تست‌های E2E با Playwright، بازبینی امنیتی CodeRabbit، Docker و مستندات استقرار",
+  "createdAt": "2026-12-05T13:55:00-07:00",
+  "updatedAt": "2026-12-05T13:55:00-07:00"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "phase_4_payment_orders",
+  "type": "feature",
+  "status": "new",
+  "title": "فاز ۴ — لایه درگاه پرداخت (زرین‌پال + Sandbox + Idempotency + آزادسازی موجودی) و سفارش‌ها",
+  "createdAt": "2026-12-05T13:55:00-07:00",
+  "updatedAt": "2026-12-05T13:55:00-07:00"
+}
