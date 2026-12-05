@@ -1,0 +1,35 @@
+{
+  "shell": {
+    "title": "داشبورد مدیریت کوکام",
+    "subtitle": "مرکز کنترل یکپارچه فروش، انبار، پیامک و محتوا",
+    "viewStorefront": "مشاهده فروشگاه",
+    "phaseBadge": "زیرساخت پایه فاز ۰ فعال است"
+  },
+  "menu": {
+    "overview": "نمای کلی",
+    "products": "محصولات و متغیرها",
+    "categories": "دسته‌ها، برند و ویژگی‌ها",
+    "orders": "سفارش‌ها و مرسولات",
+    "customers": "مشتریان و کاربران",
+    "marketing": "تخفیف‌ها و کوپن‌ها",
+    "shippingTax": "ارسال و مالیات",
+    "sms": "پنل پیامک و کمپین",
+    "cms": "بلاگ، محتوا و تیکت‌ها",
+    "reports": "گزارش‌های تحلیلی",
+    "settings": "تنظیمات و لاگ ممیزی"
+  },
+  "kpis": {
+    "todaySales": "فروش امروز",
+    "pendingOrders": "سفارش‌های در انتظار پردازش",
+    "lowStockItems": "کالاهای کم‌موجود",
+    "smsQueueStatus": "وضعیت صف Worker پیامک",
+    "readyStatus": "آماده اتصال در فاز ۱"
+  },
+  "roles": {
+    "SUPER_ADMIN": "مدیرکل",
+    "STORE_MANAGER": "مدیر فروشگاه",
+    "WAREHOUSE_MANAGER": "انباردار",
+    "SUPPORT_AGENT": "پشتیبان",
+    "CONTENT_EDITOR": "نویسنده محتوا"
+  }
+}
