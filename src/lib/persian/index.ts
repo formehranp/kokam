@@ -69,8 +69,8 @@ export function normalizeIranianPostalCode(rawPostalCode: string): string | null
   if (!/^\d{10}$/.test(digits)) {
     return null;
   }
-  // جلوگیری از کدهای ساختگی تکراری مثل 1111111111 یا شروع با صفر
-  if (/^(\d)\1{9}$/.test(digits) || digits.startsWith("0")) {
+  // جلوگیری از کدهای ساختگی تکراری مثل 1111111111 یا وجود ارقام ۰ و ۲ در پنج رقم اول
+  if (/^(\d)\1{9}$/.test(digits) || /[02]/.test(digits.slice(0, 5))) {
     return null;
   }
   return digits;

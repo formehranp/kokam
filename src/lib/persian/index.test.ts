@@ -40,6 +40,7 @@ describe("persian utilities", () => {
     expect(normalizeIranianPostalCode("۱۴۱۵۵-۶۳۱۱۱")).toBe("1415563111");
     expect(isValidIranianPostalCode("1111111111")).toBe(false);
     expect(isValidIranianPostalCode("0123456789")).toBe(false);
+    expect(isValidIranianPostalCode("1234567891")).toBe(false);
     expect(isValidIranianPostalCode("12345")).toBe(false);
   });
 

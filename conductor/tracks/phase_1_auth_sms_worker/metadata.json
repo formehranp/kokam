@@ -1,8 +1,8 @@
 {
   "id": "phase_1_auth_sms_worker",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "title": "فاز ۱ — احراز هویت OTP، لایه پیامکی، سرویس Worker (BullMQ)، کاربران و نقش‌ها (RBAC)",
   "createdAt": "2026-12-05T13:55:00-07:00",
-  "updatedAt": "2026-12-05T13:55:00-07:00"
+  "updatedAt": "2026-12-06T13:01:00-07:00"
 }

@@ -2,12 +2,12 @@
 
 ---
 
-- [~] **Track: فاز ۰ — معماری، اسکیمای Prisma، سیستم طراحی (`DESIGN.md`) و پیکربندی پایه RTL/فونت/تم**
+- [x] **Track: فاز ۰ — معماری، اسکیمای Prisma، سیستم طراحی (`DESIGN.md`) و پیکربندی پایه RTL/فونت/تم**
   *Link: [./tracks/phase_0_foundation/index.md](./tracks/phase_0_foundation/index.md)*
 
 ---
 
-- [ ] **Track: فاز ۱ — احراز هویت OTP، لایه پیامکی، سرویس Worker (BullMQ)، کاربران و نقش‌ها (RBAC)**
+- [~] **Track: فاز ۱ — احراز هویت OTP، لایه پیامکی، سرویس Worker (BullMQ)، کاربران و نقش‌ها (RBAC)**
   *Link: [./tracks/phase_1_auth_sms_worker/index.md](./tracks/phase_1_auth_sms_worker/index.md)*
 
 ---

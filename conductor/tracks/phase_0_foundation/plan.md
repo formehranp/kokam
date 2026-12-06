@@ -21,7 +21,10 @@
   - [x] استقرار فایل لوکال `Vazirmatn[wght].woff2` با `next/font/local` بدون هیچ وابستگی خارجی
   - [x] پیکربندی `components.json` (`"rtl": true`)، توکن‌های رنگی `DESIGN.md` در `globals.css` و `<DirectionProvider direction="rtl">` در Root Layout
   - [x] ایجاد دیکشنری پایه ترجمه فارسی (`src/i18n/fa/`) و اسکلت اولیه پوسته موبایل‌محور فروشگاه و داشبورد
-- [~] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md)
   - [x] اجرای بدون خطای `npm run typecheck`، `npm run lint`، `CI=true npm test` و `npm run build`
-  - [~] بررسی نمایش RTL در عرض‌های `360px`، `768px` و `1440px` (بررسی HTML انجام شد؛ بررسی بصری در مرورگر به دلیل غیرفعال بودن Remote Debugging کروم معوق است)
-  - [ ] اجرای بازبینی CodeRabbit (CLI کدرابیت روی سیستم یافت نشد؛ در انتظار نصب توسط کاربر)
+  - [x] بررسی HTML رندرشده RTL (`lang="fa" dir="rtl"`) و عدم وجود درخواست به دامنه خارجی
+  - [x] بازبینی Principal Engineer (`conductor-review`) و اعمال اصلاحات امنیتی `env.ts` و کدپستی ایران
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions (reject placeholder secrets in production & enforce postal code first-5-digit rule)

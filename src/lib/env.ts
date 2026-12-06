@@ -50,13 +50,25 @@ function parseEnv(): ServerEnv {
     const missingProdSecrets: string[] = [];
     if (!process.env.DATABASE_URL) missingProdSecrets.push("DATABASE_URL");
     if (!process.env.REDIS_URL) missingProdSecrets.push("REDIS_URL");
-    if (!process.env.AUTH_SECRET) missingProdSecrets.push("AUTH_SECRET");
-    if (!process.env.APP_ENCRYPTION_KEY) {
-      missingProdSecrets.push("APP_ENCRYPTION_KEY");
+    if (
+      !process.env.AUTH_SECRET ||
+      process.env.AUTH_SECRET.startsWith("dev-only-") ||
+      process.env.AUTH_SECRET.startsWith("replace-with-")
+    ) {
+      missingProdSecrets.push("AUTH_SECRET (مقدار پیش‌فرض/نمونه در پروداکشن غیرمجاز است)");
+    }
+    if (
+      !process.env.APP_ENCRYPTION_KEY ||
+      process.env.APP_ENCRYPTION_KEY.toLowerCase() ===
+        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    ) {
+      missingProdSecrets.push(
+        "APP_ENCRYPTION_KEY (کلید نمونه در پروداکشن غیرمجاز است)",
+      );
     }
     if (missingProdSecrets.length > 0) {
       throw new Error(
-        `متغیرهای محیطی اجباری در محیط عملیاتی تنظیم نشده‌اند: ${missingProdSecrets.join(", ")}`,
+        `متغیرهای محیطی اجباری در محیط عملیاتی تنظیم نشده‌اند یا ناامن هستند: ${missingProdSecrets.join(", ")}`,
       );
     }
   }
