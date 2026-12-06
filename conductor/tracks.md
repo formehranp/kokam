@@ -7,7 +7,7 @@
 
 ---
 
-- [~] **Track: فاز ۱ — احراز هویت OTP، لایه پیامکی، سرویس Worker (BullMQ)، کاربران و نقش‌ها (RBAC)**
+- [x] **Track: فاز ۱ — احراز هویت OTP، لایه پیامکی، سرویس Worker (BullMQ)، کاربران و نقش‌ها (RBAC)**
   *Link: [./tracks/phase_1_auth_sms_worker/index.md](./tracks/phase_1_auth_sms_worker/index.md)*
 
 ---

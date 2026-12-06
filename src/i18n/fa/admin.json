@@ -3,14 +3,15 @@
     "title": "داشبورد مدیریت کوکام",
     "subtitle": "مرکز کنترل یکپارچه فروش، انبار، پیامک و محتوا",
     "viewStorefront": "مشاهده فروشگاه",
-    "phaseBadge": "زیرساخت پایه فاز ۰ فعال است"
+    "signOut": "خروج از پنل",
+    "phaseBadge": "احراز هویت، صف پیامک و کنترل دسترسی نقش‌محور (فاز ۱) فعال است"
   },
   "menu": {
     "overview": "نمای کلی",
     "products": "محصولات و متغیرها",
     "categories": "دسته‌ها، برند و ویژگی‌ها",
     "orders": "سفارش‌ها و مرسولات",
-    "customers": "مشتریان و کاربران",
+    "customers": "مشتریان و نقش‌ها",
     "marketing": "تخفیف‌ها و کوپن‌ها",
     "shippingTax": "ارسال و مالیات",
     "sms": "پنل پیامک و کمپین",
@@ -23,13 +24,31 @@
     "pendingOrders": "سفارش‌های در انتظار پردازش",
     "lowStockItems": "کالاهای کم‌موجود",
     "smsQueueStatus": "وضعیت صف Worker پیامک",
-    "readyStatus": "آماده اتصال در فاز ۱"
+    "readyStatus": "فعال (BullMQ)"
   },
   "roles": {
+    "CUSTOMER": "مشتری",
     "SUPER_ADMIN": "مدیرکل",
     "STORE_MANAGER": "مدیر فروشگاه",
     "WAREHOUSE_MANAGER": "انباردار",
     "SUPPORT_AGENT": "پشتیبان",
     "CONTENT_EDITOR": "نویسنده محتوا"
+  },
+  "usersManagement": {
+    "title": "مدیریت کاربران، مشتریان و نقش‌های دسترسی",
+    "subtitle": "تغییر نقش همکاران یا مسدودسازی فوری کاربران با اعمال آنی در Redis و ثبت در لاگ ممیزی",
+    "searchPlaceholder": "جستجو بر اساس شماره موبایل، نام یا ایمیل...",
+    "searchButton": "فیلتر",
+    "colUser": "کاربر / شماره موبایل",
+    "colRole": "نقش سیستمی",
+    "colStatus": "وضعیت نشست",
+    "colJoined": "تاریخ عضویت",
+    "colActions": "عملیات امنیتی",
+    "statusActive": "فعال",
+    "statusBanned": "مسدودشده",
+    "banButton": "مسدودسازی فوری",
+    "unbanButton": "رفع مسدودیت",
+    "emptyState": "هیچ کاربری مطابق فیلتر واردشده یافت نشد.",
+    "dbOfflineNotice": "اتصال به پایگاه داده PostgreSQL برقرار نیست؛ پس از اجرای دیتابیس لیست زنده کاربران نمایش داده می‌شود."
   }
 }
