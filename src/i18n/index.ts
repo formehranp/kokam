@@ -1,5 +1,6 @@
 import admin from "./fa/admin.json";
 import auth from "./fa/auth.json";
+import catalog from "./fa/catalog.json";
 import common from "./fa/common.json";
 import storefront from "./fa/storefront.json";
 import validation from "./fa/validation.json";
@@ -9,6 +10,7 @@ export const faDictionary = {
   storefront,
   admin,
   auth,
+  catalog,
   validation,
 } as const;
 

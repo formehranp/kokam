@@ -12,7 +12,7 @@
 
 ---
 
-- [ ] **Track: فاز ۲ — دسته‌ها، برندها، ویژگی‌ها، محصولات ساده و متغیر (داشبورد + فروشگاه) و Seed اولیه**
+- [x] **Track: فاز ۲ — دسته‌ها، برندها، ویژگی‌ها، محصولات ساده و متغیر (داشبورد + فروشگاه) و Seed اولیه**
   *Link: [./tracks/phase_2_catalog_products/index.md](./tracks/phase_2_catalog_products/index.md)*
 
 ---
