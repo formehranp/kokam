@@ -17,25 +17,25 @@
 
 ---
 
-- [ ] **Track: فاز ۳ — جستجو، فیلتر موبایل (Bottom Sheet)، سبد خرید، تسویه‌حساب، ارسال و کد تخفیف**
+- [x] **Track: فاز ۳ — جستجو، فیلتر موبایل (Bottom Sheet)، سبد خرید، تسویه‌حساب، ارسال و کد تخفیف**
   *Link: [./tracks/phase_3_search_cart_checkout/index.md](./tracks/phase_3_search_cart_checkout/index.md)*
 
 ---
 
-- [ ] **Track: فاز ۴ — لایه درگاه پرداخت (زرین‌پال + Sandbox + Idempotency + آزادسازی موجودی) و سفارش‌ها**
+- [x] **Track: فاز ۴ — لایه درگاه پرداخت (زرین‌پال + Sandbox + Idempotency + آزادسازی موجودی) و سفارش‌ها**
   *Link: [./tracks/phase_4_payment_orders/index.md](./tracks/phase_4_payment_orders/index.md)*
 
 ---
 
-- [ ] **Track: فاز ۵ — بخش‌های تکمیلی داشبورد (مشتریان، گزارش‌ها، پیامک گروهی، بلاگ/محتوا، تیکت/نظرات، تنظیمات)**
+- [x] **Track: فاز ۵ — بخش‌های تکمیلی داشبورد (مشتریان، گزارش‌ها، پیامک گروهی، بلاگ/محتوا، تیکت/نظرات، تنظیمات)**
   *Link: [./tracks/phase_5_admin_cms_crm/index.md](./tracks/phase_5_admin_cms_crm/index.md)*
 
 ---
 
-- [ ] **Track: فاز ۶ — سئو کامل (Metadata، JSON-LD، Sitemap، ریدایرکت ۳۰۱)، PWA و بهینه‌سازی Core Web Vitals**
+- [x] **Track: فاز ۶ — سئو کامل (Metadata، JSON-LD، Sitemap، ریدایرکت ۳۰۱)، PWA و بهینه‌سازی Core Web Vitals**
   *Link: [./tracks/phase_6_seo_pwa_cwv/index.md](./tracks/phase_6_seo_pwa_cwv/index.md)*
 
 ---
 
-- [ ] **Track: فاز ۷ — تست‌های E2E با Playwright، بازبینی امنیتی CodeRabbit، Docker و مستندات استقرار**
+- [x] **Track: فاز ۷ — تست‌های E2E با Playwright، بازبینی امنیتی CodeRabbit، Docker و مستندات استقرار**
   *Link: [./tracks/phase_7_e2e_security_deploy/index.md](./tracks/phase_7_e2e_security_deploy/index.md)*

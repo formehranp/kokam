@@ -4,8 +4,13 @@ import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
 import type { SmsQueueJobData } from "@/server/adapters/sms/types";
 import { prisma } from "@/server/db/prisma";
-import { SMS_QUEUE_NAME } from "@/server/queues/queues";
+import {
+  ORDER_EXPIRY_QUEUE_NAME,
+  type OrderExpiryJobData,
+  SMS_QUEUE_NAME,
+} from "@/server/queues/queues";
 import { parseRedisConnectionOptions } from "@/server/redis/client";
+import { processOrderExpiryJob } from "./processors/order-expiry.processor";
 import { processSmsJob } from "./processors/sms.processor";
 
 async function startWorkers(): Promise<void> {
@@ -17,6 +22,15 @@ async function startWorkers(): Promise<void> {
     {
       connection,
       concurrency: 5,
+    },
+  );
+
+  const orderExpiryWorker = new Worker<OrderExpiryJobData>(
+    ORDER_EXPIRY_QUEUE_NAME,
+    async (job) => processOrderExpiryJob(job),
+    {
+      connection,
+      concurrency: 3,
     },
   );
 
@@ -39,8 +53,15 @@ async function startWorkers(): Promise<void> {
     );
   });
 
+  orderExpiryWorker.on("completed", (job, result) => {
+    logger.info(
+      { jobId: job.id, orderId: job.data.orderId, released: result.released },
+      "بررسی انقضای سفارش تکمیل شد",
+    );
+  });
+
   logger.info(
-    { queues: [SMS_QUEUE_NAME] },
+    { queues: [SMS_QUEUE_NAME, ORDER_EXPIRY_QUEUE_NAME] },
     "سرویس مستقل Worker کوکام راه‌اندازی شد و آماده پردازش صف‌هاست",
   );
 
@@ -50,7 +71,7 @@ async function startWorkers(): Promise<void> {
     shuttingDown = true;
     logger.info({ signal }, "سیگنال توقف دریافت شد؛ در حال بستن ایمن Worker...");
     try {
-      await smsWorker.close();
+      await Promise.all([smsWorker.close(), orderExpiryWorker.close()]);
       await prisma.$disconnect();
       logger.info("سرویس Worker به صورت ایمن متوقف شد");
       process.exit(0);

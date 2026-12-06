@@ -51,6 +51,32 @@ export function ProductDetailClient({
   const [activeTab, setActiveTab] = React.useState<
     "DESC" | "SPECS" | "REVIEWS" | "QA"
   >("DESC");
+  const [addingToCart, setAddingToCart] = React.useState(false);
+  const [cartNotice, setCartNotice] = React.useState<string | null>(null);
+
+  async function handleAddToCart(): Promise<void> {
+    setAddingToCart(true);
+    setCartNotice(null);
+    try {
+      const res = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: product.id,
+          variantId: selectedVariantId,
+          quantityDelta: 1,
+        }),
+      });
+      const data = (await res.json()) as { ok: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        setCartNotice(data.message ?? "خطا در افزودن به سبد خرید");
+        return;
+      }
+      setCartNotice("کالا با موفقیت به سبد خرید اضافه شد.");
+    } finally {
+      setAddingToCart(false);
+    }
+  }
 
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? null;
@@ -188,12 +214,23 @@ export function ProductDetailClient({
                 </span>
               </div>
 
-              <Button size="lg" disabled={stockQty <= 0} className="min-w-52">
+              <Button
+                size="lg"
+                disabled={stockQty <= 0 || addingToCart}
+                onClick={() => void handleAddToCart()}
+                className="min-w-52"
+              >
                 <ShoppingCart className="size-5" aria-hidden="true" />
                 <span>{t.catalog.storefront.addToCartCta}</span>
               </Button>
             </CardContent>
           </Card>
+
+          {cartNotice ? (
+            <div className="rounded-xl border border-success/30 bg-success-soft px-4 py-2 text-xs font-semibold text-success-foreground">
+              {cartNotice}
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -284,7 +321,12 @@ export function ProductDetailClient({
       {/* نوار چسبان «افزودن به سبد خرید» مخصوص موبایل (مطابق DESIGN.md) */}
       <div className="fixed inset-x-0 bottom-[60px] z-30 border-t border-border bg-card/95 px-4 py-3 shadow-[var(--shadow-sticky-bottom)] backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-          <Button size="default" disabled={stockQty <= 0} className="flex-1">
+          <Button
+            size="default"
+            disabled={stockQty <= 0 || addingToCart}
+            onClick={() => void handleAddToCart()}
+            className="flex-1"
+          >
             <ShoppingCart className="size-4" aria-hidden="true" />
             <span>{t.catalog.storefront.addToCartCta}</span>
           </Button>

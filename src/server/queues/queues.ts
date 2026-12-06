@@ -14,9 +14,46 @@ export const SMS_QUEUE_NAME = "sms-queue";
 export const ORDER_EXPIRY_QUEUE_NAME = "order-expiry-queue";
 export const NOTIFICATION_QUEUE_NAME = "notification-queue";
 
+export interface OrderExpiryJobData {
+  orderId: string;
+}
+
 const globalForQueues = globalThis as unknown as {
   smsQueue: Queue<SmsQueueJobData> | undefined;
+  orderExpiryQueue: Queue<OrderExpiryJobData> | undefined;
 };
+
+export function getOrderExpiryQueue(): Queue<OrderExpiryJobData> {
+  if (!globalForQueues.orderExpiryQueue) {
+    globalForQueues.orderExpiryQueue = new Queue<OrderExpiryJobData>(
+      ORDER_EXPIRY_QUEUE_NAME,
+      {
+        connection: parseRedisConnectionOptions(env.REDIS_URL),
+        defaultJobOptions: {
+          attempts: 3,
+          backoff: { type: "exponential", delay: 5_000 },
+          removeOnComplete: 1_000,
+          removeOnFail: 2_000,
+        },
+      },
+    );
+  }
+  return globalForQueues.orderExpiryQueue;
+}
+
+export async function scheduleOrderExpiryJob(
+  orderId: string,
+  delayMs: number,
+): Promise<void> {
+  await getOrderExpiryQueue().add(
+    `expire-${orderId}`,
+    { orderId },
+    {
+      delay: Math.max(60_000, delayMs),
+      jobId: `order-expiry-${orderId}`,
+    },
+  );
+}
 
 export function getSmsQueue(): Queue<SmsQueueJobData> {
   if (!globalForQueues.smsQueue) {

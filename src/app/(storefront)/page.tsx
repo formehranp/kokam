@@ -16,10 +16,15 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { JsonLdScript } from "@/components/seo/json-ld-script";
 import { getDictionary } from "@/i18n";
 import { formatJalaliMonthYear } from "@/lib/jalali";
 import { calculateDiscountPercent, formatMoneyFa } from "@/lib/money";
 import { toPersianDigits } from "@/lib/persian";
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteSearchActionJsonLd,
+} from "@/lib/seo/json-ld";
 
 const t = getDictionary();
 
@@ -92,6 +97,8 @@ const SAMPLE_PRODUCTS = [
 export default function StorefrontHomePage(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-12 py-6 md:gap-16 md:py-10">
+      <JsonLdScript data={buildOrganizationJsonLd()} />
+      <JsonLdScript data={buildWebsiteSearchActionJsonLd()} />
       {/* بنر قهرمان (الهام‌گرفته از تصویر مرجع Zesty با چیدمان راست‌به‌چپ فارسی) */}
       <section className="mx-auto w-full max-w-7xl px-4 lg:px-6">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-background-subtle p-6 sm:p-10 lg:p-12">

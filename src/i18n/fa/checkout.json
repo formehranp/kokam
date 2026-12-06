@@ -1,0 +1,60 @@
+{
+  "productsPage": {
+    "title": "فروشگاه و جستجوی کالاها",
+    "filterButton": "فیلترهای پیشرفته",
+    "filterTitle": "فیلتر محصولات",
+    "applyFilters": "مشاهده کالاها",
+    "clearFilters": "حذف فیلترها",
+    "categoryFilter": "دسته‌بندی",
+    "brandFilter": "برند",
+    "allCategories": "همه دسته‌ها",
+    "allBrands": "همه برندها",
+    "inStockOnly": "فقط کالاهای موجود",
+    "onSaleOnly": "فقط تخفیف‌دارها",
+    "minPrice": "حداقل قیمت (تومان)",
+    "maxPrice": "حداکثر قیمت (تومان)",
+    "sortLabel": "مرتب‌سازی:",
+    "sortNewest": "جدیدترین",
+    "sortBestselling": "پرفروش‌ترین",
+    "sortPriceAsc": "ارزان‌ترین",
+    "sortPriceDesc": "گران‌ترین",
+    "sortTopRated": "بیشترین امتیاز",
+    "loadMore": "مشاهده بیشتر",
+    "prevPage": "صفحه قبل",
+    "nextPage": "صفحه بعد",
+    "noResults": "کالایی با این فیلترها یافت نشد."
+  },
+  "cart": {
+    "title": "سبد خرید شما",
+    "emptyTitle": "سبد خرید شما خالی است",
+    "emptyDesc": "می‌توانید از فروشگاه محصولات متنوع کوکام دیدن کنید.",
+    "browseShop": "بازگشت به فروشگاه",
+    "couponPlaceholder": "کد تخفیف دارید؟ وارد کنید",
+    "applyCoupon": "اعمال کد",
+    "removeCoupon": "حذف کد",
+    "subtotal": "جمع کالاها",
+    "discount": "تخفیف",
+    "proceedToCheckout": "ادامه و تسویه‌حساب",
+    "loginToCheckout": "ورود با موبایل و ادامه خرید"
+  },
+  "checkout": {
+    "title": "تکمیل خرید و پرداخت",
+    "addressSection": "۱. انتخاب یا ثبت نشانی تحویل",
+    "addAddress": "افزودن نشانی جدید",
+    "shippingSection": "۲. انتخاب روش ارسال",
+    "paymentSection": "۳. روش پرداخت",
+    "onlineGateway": "پرداخت آنلاین امن (درگاه زرین‌پال)",
+    "codMethod": "پرداخت در محل (هنگام تحویل)",
+    "summaryTitle": "خلاصه فاکتور سفارش",
+    "shippingCost": "هزینه ارسال",
+    "freeShipping": "رایگان",
+    "taxLabel": "مالیات ارزش افزوده",
+    "payableTotal": "مبلغ قابل پرداخت",
+    "submitOrder": "ثبت نهایی سفارش و پرداخت",
+    "notePlaceholder": "توضیحات تکمیلی برای ارسال (اختیاری)..."
+  },
+  "admin": {
+    "marketingTitle": "مدیریت کدهای تخفیف و بازاریابی",
+    "shippingTaxTitle": "مدیریت مناطق، روش‌های ارسال و مالیات ارزش افزوده"
+  }
+}
