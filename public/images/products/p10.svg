@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg-p10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+    <radialGradient id="shadow-p10" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#bg-p10)"/>
+  <ellipse cx="400" cy="545" rx="185" ry="34" fill="url(#shadow-p10)"/>
+  
+        <path d="M295 495 L325 300 H475 L505 495 Z" fill="#CBD5E1" stroke="#475569" stroke-width="5"/>
+        <path d="M475 340 C545 340 545 450 495 455" fill="none" stroke="#0F766E" stroke-width="18" stroke-linecap="round"/>
+        <rect x="355" y="255" width="90" height="45" rx="12" fill="#0F766E"/>
+      
+  <rect x="220" y="610" width="360" height="58" rx="29" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="646" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A">KORKMAZ</text>
+  <text x="400" y="715" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold" fill="#334155">کتری و قوری استیل</text>
+</svg>

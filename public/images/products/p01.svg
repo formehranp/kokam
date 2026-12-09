@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg-p01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <radialGradient id="shadow-p01" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#bg-p01)"/>
+  <ellipse cx="400" cy="545" rx="185" ry="34" fill="url(#shadow-p01)"/>
+  
+        <rect x="335" y="290" width="130" height="230" rx="22" fill="white" stroke="#2563EB" stroke-width="6"/>
+        <rect x="355" y="340" width="90" height="140" rx="10" fill="#2563EB" fill-opacity="0.14"/>
+        <rect x="368" y="245" width="64" height="45" rx="8" fill="#2563EB"/>
+        <rect x="385" y="185" width="30" height="60" rx="14" fill="#1E293B"/>
+      
+  <rect x="220" y="610" width="360" height="58" rx="29" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="646" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A">L'ORÉAL</text>
+  <text x="400" y="715" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold" fill="#334155">سرم هیالورونیک اسید</text>
+</svg>

@@ -132,12 +132,27 @@
     @apply bg-background text-foreground font-sans antialiased selection:bg-accent selection:text-accent-foreground;
     line-height: 1.7;
     overflow-x: clip;
+    cursor: default;
+    caret-color: transparent;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+    caret-color: auto;
   }
 
   button,
+  button *,
   [role="button"],
-  a {
+  [role="tab"],
+  summary,
+  select,
+  a,
+  a * {
     cursor: pointer;
+    caret-color: transparent;
   }
 }
 

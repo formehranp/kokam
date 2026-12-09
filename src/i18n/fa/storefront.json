@@ -1,7 +1,17 @@
 {
   "search": {
-    "placeholder": "جستجو در بیش از هزاران کالای سوپرمارکتی، آرایشی، کودک و خانه...",
+    "placeholder": "جستجو",
+    "placeholderFull": "جستجو در بیش از هزاران کالای آرایشی، عطر، خانه، دیجیتال، ورزش و سوپرمارکت...",
     "buttonLabel": "اجرای جستجو"
+  },
+  "header": {
+    "categoriesMenu": "دسته‌بندی کالاها",
+    "allInCategoryPrefix": "همه محصولات",
+    "amazingOffers": "شگفت‌انگیزها",
+    "supermarket": "سوپرمارکت",
+    "bestsellers": "پرفروش‌ترین‌ها",
+    "selectAddress": "انتخاب آدرس",
+    "notifications": "اعلان‌ها و پیگیری سفارش"
   },
   "hero": {
     "badge": "ارسال سریع • ضمانت اصالت • قیمت منصفانه",

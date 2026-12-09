@@ -2,6 +2,12 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { createPersianSlug, normalizePersianText } from "../src/lib/persian";
+import { DEFAULT_MASTER_CATEGORIES } from "../src/lib/catalog/default-categories";
+import { REAL_SAMPLE_PRODUCTS } from "../src/lib/catalog/sample-products";
+import {
+  getSampleQuestionsForProduct,
+  getSampleReviewsForProduct,
+} from "../src/lib/catalog/sample-reviews";
 
 const connectionString =
   process.env["DATABASE_URL"] ??
@@ -10,59 +16,7 @@ const connectionString =
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-interface SeedCategoryTree {
-  name: string;
-  iconName: string;
-  seoDescription: string;
-  children: Array<{
-    name: string;
-    children: string[];
-  }>;
-}
-
-const MASTER_CATEGORY_TREE: readonly SeedCategoryTree[] = [
-  {
-    name: "خانه و آشپزخانه",
-    iconName: "UtensilsCrossed",
-    seoDescription: "خرید آنلاین لوازم آشپزخانه، ظروف پخت‌وپز و محصولات نظافت منزل با ضمانت اصالت.",
-    children: [
-      { name: "لوازم آشپزخانه", children: ["قابلمه و تابه", "ابزار پخت‌وپز"] },
-      { name: "ظروف", children: ["سرویس غذاخوری", "ظروف نگهداری غذا"] },
-      { name: "نظافت", children: ["شوینده سطوح و ظرفشویی", "لوازم نظافت منزل"] },
-    ],
-  },
-  {
-    name: "آرایشی و بهداشتی",
-    iconName: "Sparkles",
-    seoDescription: "خرید محصولات اصل مراقبت پوست، مراقبت مو و عطر و ادکلن با تاریخ انقضای معتبر.",
-    children: [
-      { name: "مراقبت پوست", children: ["سرم و آبرسان", "کرم ضدآفتاب"] },
-      { name: "مراقبت مو", children: ["شامپو و نرم‌کننده", "ماسک و روغن مو"] },
-      { name: "عطر", children: ["عطر و ادکلن زنانه", "عطر و ادکلن مردانه"] },
-    ],
-  },
-  {
-    name: "کودک",
-    iconName: "Baby",
-    seoDescription: "خرید پوشاک کودک، پوشک، لوازم بهداشتی نوزاد و اسباب‌بازی‌های استاندارد و ایمن.",
-    children: [
-      { name: "پوشاک کودک", children: ["لباس نوزادی", "ست راحتی کودک"] },
-      { name: "پوشک و بهداشت", children: ["پوشک کامل کودک", "دستمال مرطوب و شامپو کودک"] },
-      { name: "اسباب‌بازی", children: ["اسباب‌بازی فکری و آموزشی", "لگو و ساختنی"] },
-    ],
-  },
-  {
-    name: "سوپرمارکت و خوراکی",
-    iconName: "ShoppingBasket",
-    seoDescription: "خرید روزانه لبنیات تازه، کنسرو، نوشیدنی و خشکبار با تحویل سریع و کنترل تاریخ انقضا.",
-    children: [
-      { name: "لبنیات", children: ["شیر و ماست تازه", "پنیر و کره"] },
-      { name: "کنسرو", children: ["کنسرو تن ماهی", "خوراک آماده"] },
-      { name: "نوشیدنی", children: ["چای و دمنوش", "آبمیوه و شربت"] },
-      { name: "خشکبار", children: ["آجیل و مغزیجات", "میوه خشک و خرما"] },
-    ],
-  },
-];
+const MASTER_CATEGORY_TREE = DEFAULT_MASTER_CATEGORIES;
 
 async function seed(): Promise<void> {
   const categorySlugToId = new Map<string, string>();
@@ -71,7 +25,7 @@ async function seed(): Promise<void> {
     const root = MASTER_CATEGORY_TREE[rootIdx];
     if (!root) continue;
     const rootName = normalizePersianText(root.name);
-    const rootSlug = createPersianSlug(rootName);
+    const rootSlug = root.slug;
 
     const rootRecord = await prisma.category.upsert({
       where: { slug: rootSlug },
@@ -156,98 +110,240 @@ async function seed(): Promise<void> {
     }
   }
 
-  // برندها و ویژگی‌های نمونه
-  const kokamBrand = await prisma.brand.upsert({
-    where: { slug: "کوکام-سلکت" },
-    update: { name: "کوکام سلکت", isActive: true },
-    create: { name: "کوکام سلکت", slug: "کوکام-سلکت", isActive: true },
-  });
+  // برندها، ویژگی‌ها و ۲۰ محصول واقعی
+  const brandSlugToId = new Map<string, string>();
+  const attrSlugToId = new Map<string, string>();
 
-  const weightAttr = await prisma.attribute.upsert({
-    where: { slug: "وزن" },
-    update: { name: "وزن", inputType: "SELECT", isVariation: true },
-    create: {
-      name: "وزن",
-      slug: "وزن",
-      inputType: "SELECT",
-      isFilterable: true,
-      isVariation: true,
-    },
-  });
+  for (const item of REAL_SAMPLE_PRODUCTS) {
+    const brandName = normalizePersianText(item.brandName);
+    const brandSlug = createPersianSlug(brandName);
+    let brandId = brandSlugToId.get(brandSlug);
+    if (!brandId) {
+      const brandRecord = await prisma.brand.upsert({
+        where: { slug: brandSlug },
+        update: { name: brandName, isActive: true },
+        create: { name: brandName, slug: brandSlug, isActive: true },
+      });
+      brandId = brandRecord.id;
+      brandSlugToId.set(brandSlug, brandId);
+    }
 
-  const val500 = await prisma.attributeValue.upsert({
-    where: { attributeId_slug: { attributeId: weightAttr.id, slug: "500-گرم" } },
-    update: { value: "۵۰۰ گرم" },
-    create: { attributeId: weightAttr.id, value: "۵۰۰ گرم", slug: "500-گرم", sortOrder: 0 },
-  });
+    const leafCatId =
+      categorySlugToId.get(createPersianSlug(item.leafCategoryName)) ??
+      categorySlugToId.get(item.categorySlug);
+    if (!leafCatId) continue;
 
-  const val1000 = await prisma.attributeValue.upsert({
-    where: { attributeId_slug: { attributeId: weightAttr.id, slug: "1-کیلوگرم" } },
-    update: { value: "۱ کیلوگرم" },
-    create: { attributeId: weightAttr.id, value: "۱ کیلوگرم", slug: "1-کیلوگرم", sortOrder: 1 },
-  });
-
-  const nutsCatId = categorySlugToId.get(createPersianSlug("آجیل و مغزیجات"));
-  if (nutsCatId) {
-    const prodSlug = createPersianSlug("پک خشکبار چهارمغز دست‌چین ممتاز");
-    await prisma.product.upsert({
-      where: { slug: prodSlug },
-      update: {},
+    const prodRecord = await prisma.product.upsert({
+      where: { slug: item.slug },
+      update: {
+        name: item.name,
+        normalizedName: normalizePersianText(item.name),
+        shortDescription: item.shortDescription,
+        descriptionHtml: item.descriptionHtml,
+        basePriceRial: item.basePriceRial,
+        salePriceRial: item.salePriceRial,
+        stockQuantity: item.stockQuantity,
+        weightGrams: item.weightGrams,
+        expiresAt: item.expiresAt,
+        ratingAvg: item.ratingAvg,
+        ratingCount: item.ratingCount,
+        salesCount: item.salesCount,
+        isFeatured: item.isFeatured,
+        brandId,
+        primaryCategoryId: leafCatId,
+      },
       create: {
-        type: "VARIABLE",
+        type: item.variants.length > 0 ? "VARIABLE" : "SIMPLE",
         status: "PUBLISHED",
-        name: "پک خشکبار چهارمغز دست‌چین ممتاز",
-        normalizedName: normalizePersianText("پک خشکبار چهارمغز دست‌چین ممتاز"),
-        slug: prodSlug,
-        sku: "KKM-NUTS-001",
-        brandId: kokamBrand.id,
-        primaryCategoryId: nutsCatId,
-        shortDescription: "ترکیب تازه پسته اکبری، بادام درختی، فندق و مغز گردو با بسته‌بندی زیپ‌کیپ.",
-        descriptionHtml: "<p>خشکبار ممتاز کوکام از باغ‌های منتخب ایران تهیه و پیش از ارسال کنترل کیفیت می‌شود.</p>",
-        basePriceRial: 6800000n,
-        salePriceRial: 5440000n,
-        stockQuantity: 40,
-        weightGrams: 500,
-        expiresAt: new Date("2027-06-01T00:00:00.000Z"),
-        isFeatured: true,
+        name: item.name,
+        normalizedName: normalizePersianText(item.name),
+        slug: item.slug,
+        sku: item.sku,
+        brandId,
+        primaryCategoryId: leafCatId,
+        shortDescription: item.shortDescription,
+        descriptionHtml: item.descriptionHtml,
+        basePriceRial: item.basePriceRial,
+        salePriceRial: item.salePriceRial,
+        stockQuantity: item.stockQuantity,
+        weightGrams: item.weightGrams,
+        expiresAt: item.expiresAt,
+        ratingAvg: item.ratingAvg,
+        ratingCount: item.ratingCount,
+        salesCount: item.salesCount,
+        isFeatured: item.isFeatured,
         publishedAt: new Date(),
-        categories: { create: [{ categoryId: nutsCatId }] },
-        variants: {
+        categories: { create: [{ categoryId: leafCatId }] },
+        images: {
           create: [
             {
-              sku: "KKM-NUTS-500G",
-              title: "بسته ۵۰۰ گرمی",
-              priceRial: 6800000n,
-              salePriceRial: 5440000n,
-              stockQuantity: 25,
-              weightGrams: 500,
-              expiresAt: new Date("2027-06-01T00:00:00.000Z"),
+              url: item.imageUrl,
+              alt: item.name,
+              isPrimary: true,
               sortOrder: 0,
-              options: {
-                create: [{ attributeId: weightAttr.id, attributeValueId: val500.id }],
-              },
-            },
-            {
-              sku: "KKM-NUTS-1KG",
-              title: "بسته ۱ کیلوگرمی",
-              priceRial: 13200000n,
-              salePriceRial: 10560000n,
-              stockQuantity: 15,
-              weightGrams: 1000,
-              expiresAt: new Date("2027-06-01T00:00:00.000Z"),
-              sortOrder: 1,
-              options: {
-                create: [{ attributeId: weightAttr.id, attributeValueId: val1000.id }],
-              },
             },
           ],
         },
+        variants:
+          item.variants.length > 0
+            ? {
+                create: item.variants.map((v, vIdx) => ({
+                  sku: v.sku,
+                  title: v.title,
+                  priceRial: v.priceRial,
+                  salePriceRial: v.salePriceRial,
+                  stockQuantity: v.stockQuantity,
+                  weightGrams: v.weightGrams,
+                  expiresAt: item.expiresAt,
+                  sortOrder: vIdx,
+                })),
+              }
+            : undefined,
       },
     });
+
+    for (let sIdx = 0; sIdx < item.specs.length; sIdx += 1) {
+      const spec = item.specs[sIdx];
+      if (!spec) continue;
+      const attrSlug = createPersianSlug(spec.name);
+      let attrId = attrSlugToId.get(attrSlug);
+      if (!attrId) {
+        const attrRecord = await prisma.attribute.upsert({
+          where: { slug: attrSlug },
+          update: { name: spec.name },
+          create: {
+            name: spec.name,
+            slug: attrSlug,
+            inputType: "TEXT",
+            isFilterable: false,
+            isVariation: false,
+          },
+        });
+        attrId = attrRecord.id;
+        attrSlugToId.set(attrSlug, attrId);
+      }
+
+      const existingSpec = await prisma.productAttributeValue.findFirst({
+        where: { productId: prodRecord.id, attributeId: attrId },
+      });
+      if (!existingSpec) {
+        await prisma.productAttributeValue.create({
+          data: {
+            productId: prodRecord.id,
+            attributeId: attrId,
+            customText: spec.value,
+            sortOrder: sIdx,
+          },
+        });
+      }
+    }
+  }
+
+  // کاربران نمونه برای ثبت دیدگاه‌ها و پاسخ پشتیبانی
+  const supportAdmin = await prisma.user.upsert({
+    where: { phone: "09120000001" },
+    update: { fullName: "پشتیبانی کوکام", role: "SUPPORT_AGENT" },
+    create: {
+      phone: "09120000001",
+      fullName: "پشتیبانی کوکام",
+      role: "SUPPORT_AGENT",
+    },
+  });
+
+  const reviewerProfiles = [
+    { phone: "09120000101", fullName: "مهسا رضایی" },
+    { phone: "09120000102", fullName: "امیرحسین کریمی" },
+    { phone: "09120000103", fullName: "زهرا محمدی" },
+  ] as const;
+  const reviewerIds: string[] = [];
+  for (const profile of reviewerProfiles) {
+    const u = await prisma.user.upsert({
+      where: { phone: profile.phone },
+      update: {},
+      create: {
+        phone: profile.phone,
+        fullName: profile.fullName,
+        role: "CUSTOMER",
+      },
+    });
+    reviewerIds.push(u.id);
+  }
+
+  let totalSeededReviews = 0;
+  for (const item of REAL_SAMPLE_PRODUCTS) {
+    const dbProduct = await prisma.product.findUnique({
+      where: { slug: item.slug },
+      select: { id: true },
+    });
+    if (!dbProduct) continue;
+
+    const existingReviewsCount = await prisma.review.count({
+      where: { productId: dbProduct.id },
+    });
+    if (existingReviewsCount >= 3) continue;
+
+    const sampleReviews = getSampleReviewsForProduct({
+      id: item.id,
+      name: item.name,
+      categorySlug: item.categorySlug,
+    });
+
+    for (let rIdx = 0; rIdx < sampleReviews.length; rIdx += 1) {
+      const rev = sampleReviews[rIdx];
+      const userId = reviewerIds[rIdx % reviewerIds.length];
+      if (!rev || !userId) continue;
+
+      await prisma.review.create({
+        data: {
+          productId: dbProduct.id,
+          userId,
+          isVerifiedPurchase: rev.isVerifiedPurchase,
+          rating: rev.rating,
+          title: rev.title,
+          comment: rev.comment,
+          pros: rev.pros,
+          cons: rev.cons,
+          status: "APPROVED",
+          adminReply: rev.adminReply,
+          repliedById: supportAdmin.id,
+          repliedAt: rev.repliedAtIso ? new Date(rev.repliedAtIso) : new Date(),
+          createdAt: new Date(rev.createdAtIso),
+        },
+      });
+      totalSeededReviews += 1;
+    }
+
+    const existingQaCount = await prisma.productQuestion.count({
+      where: { productId: dbProduct.id },
+    });
+    if (existingQaCount < 2) {
+      const sampleQuestions = getSampleQuestionsForProduct({
+        id: item.id,
+        categorySlug: item.categorySlug,
+      });
+      for (let qIdx = 0; qIdx < sampleQuestions.length; qIdx += 1) {
+        const qa = sampleQuestions[qIdx];
+        const userId = reviewerIds[qIdx % reviewerIds.length];
+        if (!qa || !userId) continue;
+
+        await prisma.productQuestion.create({
+          data: {
+            productId: dbProduct.id,
+            userId,
+            question: qa.question,
+            status: "APPROVED",
+            answer: qa.answer,
+            answeredById: supportAdmin.id,
+            answeredAt: qa.answeredAtIso ? new Date(qa.answeredAtIso) : new Date(),
+            createdAt: new Date(qa.createdAtIso),
+          },
+        });
+      }
+    }
   }
 
   console.log(
-    `✅ Seed اولیه کامل شد: ${categorySlugToId.size} دسته‌بندی (۴ دسته مادر در ۳ سطح) و محصولات نمونه ثبت شدند.`,
+    `✅ Seed اولیه کامل شد: ${categorySlugToId.size} دسته‌بندی (۶ دسته مادر در ۳ سطح)، ${REAL_SAMPLE_PRODUCTS.length} محصول واقعی و ${totalSeededReviews} دیدگاه با پاسخ ثبت شدند.`,
   );
 }
 

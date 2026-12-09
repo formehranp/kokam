@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg-p19" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FEE2E2"/>
+    </linearGradient>
+    <radialGradient id="shadow-p19" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#bg-p19)"/>
+  <ellipse cx="400" cy="545" rx="185" ry="34" fill="url(#shadow-p19)"/>
+  
+        <rect x="285" y="235" width="230" height="275" rx="24" fill="white" stroke="#991B1B" stroke-width="6"/>
+        <rect x="310" y="275" width="180" height="125" rx="14" fill="#991B1B" fill-opacity="0.16"/>
+        <rect x="335" y="425" width="130" height="22" rx="11" fill="#991B1B"/>
+      
+  <rect x="220" y="610" width="360" height="58" rx="29" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="646" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A">کوکام</text>
+  <text x="400" y="715" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold" fill="#334155">خرما مضافتی ممتاز بم</text>
+</svg>

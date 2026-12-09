@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg-p05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <radialGradient id="shadow-p05" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#bg-p05)"/>
+  <ellipse cx="400" cy="545" rx="185" ry="34" fill="url(#shadow-p05)"/>
+  
+        <rect x="310" y="275" width="180" height="235" rx="26" fill="#1E293B" fill-opacity="0.88" stroke="#0F172A" stroke-width="4"/>
+        <rect x="345" y="325" width="110" height="110" rx="12" fill="white" fill-opacity="0.9"/>
+        <rect x="365" y="210" width="70" height="65" rx="10" fill="#0F172A"/>
+      
+  <rect x="220" y="610" width="360" height="58" rx="29" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="646" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A">DIOR</text>
+  <text x="400" y="715" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold" fill="#334155">ادوپرفیوم ساواج</text>
+</svg>

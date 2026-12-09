@@ -21,6 +21,7 @@ export interface ProductCardData {
   ratingCount: number;
   expiresAt: Date | null;
   stockQuantity: number;
+  imageUrl?: string | null;
 }
 
 export function ProductCard({
@@ -53,9 +54,19 @@ export function ProductCard({
 
         <Link
           href={`/product/${encodeURIComponent(product.slug)}`}
-          className="flex h-full w-full items-center justify-center rounded-xl border border-dashed border-border/80 bg-card/60 text-primary/70"
+          className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-card/70 text-primary/70"
         >
-          <ShoppingBasket className="size-12" aria-hidden="true" />
+          {product.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              loading="lazy"
+              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <ShoppingBasket className="size-12" aria-hidden="true" />
+          )}
         </Link>
       </div>
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg-p02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <radialGradient id="shadow-p02" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" rx="48" fill="url(#bg-p02)"/>
+  <ellipse cx="400" cy="545" rx="185" ry="34" fill="url(#shadow-p02)"/>
+  
+        <path d="M330 200 H470 L445 480 H355 Z" fill="white" stroke="#EA580C" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="358" y="250" width="84" height="90" rx="10" fill="#EA580C" fill-opacity="0.18"/>
+        <rect x="370" y="480" width="60" height="40" rx="8" fill="#EA580C"/>
+      
+  <rect x="220" y="610" width="360" height="58" rx="29" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="646" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0F172A">LAFARRERR</text>
+  <text x="400" y="715" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold" fill="#334155">ضدآفتاب بی‌رنگ SPF50</text>
+</svg>

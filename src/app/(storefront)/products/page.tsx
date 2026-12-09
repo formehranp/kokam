@@ -6,8 +6,10 @@ import { ProductCard } from "@/components/storefront/product-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/i18n";
+import { DEFAULT_MASTER_CATEGORIES } from "@/lib/catalog/default-categories";
+import { REAL_SAMPLE_PRODUCTS } from "@/lib/catalog/sample-products";
 import { tomanToRial } from "@/lib/money";
-import { safeDecodeSlug, toEnglishDigits, toPersianDigits } from "@/lib/persian";
+import { normalizePersianText, safeDecodeSlug, toEnglishDigits, toPersianDigits } from "@/lib/persian";
 import { getSearchProvider } from "@/server/adapters/search/postgres-search.provider";
 import type { ProductSortOption } from "@/server/adapters/search/types";
 import { prisma } from "@/server/db/prisma";
@@ -89,7 +91,59 @@ export default async function ProductsPage(props: {
     categories = catRows;
     brands = brandRows;
   } catch {
-    // محافظت در برابر عدم دسترسی دیتابیس
+    // محافظت در برابر عدم دسترسی دیتابیس: نمایش و فیلتر ۲۰ محصول واقعی
+  }
+
+  if (searchResult.items.length === 0 && categories.length === 0) {
+    const normalizedQuery = q ? normalizePersianText(q) : "";
+    const filtered = REAL_SAMPLE_PRODUCTS.filter((p) => {
+      if (normalizedQuery) {
+        const haystack = normalizePersianText(`${p.name} ${p.brandName} ${p.categoryName}`);
+        if (!haystack.includes(normalizedQuery)) return false;
+      }
+      if (category && p.categorySlug !== category) return false;
+      if (inStock && p.stockQuantity <= 0) return false;
+      if (onSale && !p.salePriceRial) return false;
+      return true;
+    });
+
+    const pageSize = 16;
+    const startIdx = (page - 1) * pageSize;
+    const paged = filtered.slice(startIdx, startIdx + pageSize);
+
+    searchResult = {
+      items: paged.map((p) => ({
+        id: p.id,
+        name: p.name,
+        slug: p.slug,
+        basePriceRial: p.basePriceRial,
+        salePriceRial: p.salePriceRial,
+        ratingAvg: p.ratingAvg,
+        ratingCount: p.ratingCount,
+        expiresAt: p.expiresAt,
+        stockQuantity: p.stockQuantity,
+        categoryName: p.categoryName,
+        brandName: p.brandName,
+        imageUrl: p.imageUrl,
+      })),
+      total: filtered.length,
+      page,
+      pageSize,
+      totalPages: Math.max(1, Math.ceil(filtered.length / pageSize)),
+    };
+
+    categories = DEFAULT_MASTER_CATEGORIES.map((c) => ({
+      name: c.name,
+      slug: c.slug,
+    }));
+
+    const brandSet = new Set<string>();
+    for (const p of REAL_SAMPLE_PRODUCTS) {
+      if (!brandSet.has(p.brandName)) {
+        brandSet.add(p.brandName);
+        brands.push({ name: p.brandName, slug: p.brandName });
+      }
+    }
   }
 
   function buildPageHref(targetPage: number): string {
